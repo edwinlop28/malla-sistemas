@@ -256,7 +256,7 @@ a.btn{text-decoration:none}
      <summary>Ver o corregir la lista como texto</summary>
      <p>Una línea por grupo: <code>Código Materia; Grupo; Día hora-hora Salón, Día hora-hora Salón</code>. Si el PDF se leyó mal, corrígelo aquí y toca “Aplicar”.</p>
      <textarea id="hzTx" spellcheck="false"></textarea>
-     <div class="tools"><button class="btn" id="hzAplicar">Aplicar</button><button class="btn" id="hzEjemplo">Lista de ejemplo</button><button class="btn" id="hzVaciar">Vaciar lista</button></div>
+     <div class="tools"><button class="btn" id="hzAplicar">Aplicar</button><button class="btn" id="hzVaciar">Vaciar lista</button></div>
     </details>
    </aside>
    <div>
@@ -366,37 +366,8 @@ const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"
 const DIA2=["lu","ma","mi","ju","vi","sa","do"];
 const PAL=[["#F4C860","#B98A1E"],["#E8869C","#B14D63"],["#8FC6B2","#3E8770"],["#7FA9D6","#3E6EA0"],["#C0A6DE","#7D57A3"],["#EBA36B","#B06A2C"],["#9BC97D","#5C8C3C"],["#DBA8CC","#A15D8E"],["#E4A6A0","#A85A52"],["#B7BFC7","#6E7A85"]];
 const GYM=[["6:00 – 8:00 am",360,479],["8:00 – 10:00 am",480,599],["4:00 – 6:00 pm",960,1079]];
-const EJEMPLO=`PISA31 ECUACIONES DIFERENCIALES; 05A; Martes 06:00-07:59 AULA 305, Jueves 06:00-07:59 AULA 113
-PISA31 ECUACIONES DIFERENCIALES; 05B; Lunes 08:00-09:59 AULA 113, Miércoles 06:00-07:59 AULA 113
-PISA31 ECUACIONES DIFERENCIALES; 05C; Lunes 06:00-07:59 AULA 104, Jueves 08:00-09:59 BLQ-AULARIO 204
-PISA16 ELECTROMAGNETISMO; 04A; Lunes 06:00-07:59 AULA 113, Martes 08:00-09:59 AULA 104
-PISA16 ELECTROMAGNETISMO; 04B; Lunes 10:00-11:59 BLQ-AULARIO 204, Martes 14:00-15:59 AULA 106
-PISA16 ELECTROMAGNETISMO; 04C; Lunes 16:00-17:59 AULA 105, Martes 16:00-17:59 AULA 110
-PISA25 ESTRUCTURA DE DATOS; 04A; Lunes 10:00-11:59 AULA 112, Sábado 08:00-09:59 LAB. INF 2
-PISA25 ESTRUCTURA DE DATOS; 04B; Lunes 06:00-07:59 LAB. INF 2, Sábado 06:00-07:59 LAB. INF 2
-PISA25 ESTRUCTURA DE DATOS; 04C; Jueves 06:00-07:59 LAB. INF 2, Miércoles 14:00-15:59 LAB. INF 2
-PISA26 PROGRAMACIÓN DE COMPUTADORES III; 04A; Miércoles 06:00-07:59 AULA 112, Viernes 06:00-07:59 AULA 112
-PISA26 PROGRAMACIÓN DE COMPUTADORES III; 04B; Miércoles 08:00-09:59 AULA 112, Viernes 08:00-09:59 AULA 112
-PISA26 PROGRAMACIÓN DE COMPUTADORES III; 04C; Lunes 06:00-07:59 AULA 112, Jueves 09:00-10:59 AULA 112
-PISA28 METODOLOGÍA DE INVESTIGACIÓN; 04A; Viernes 10:00-11:59 BLQ-AULARIO 302
-PISA28 METODOLOGÍA DE INVESTIGACIÓN; 04B; Jueves 16:00-17:59 AULA 110
-PISA28 METODOLOGÍA DE INVESTIGACIÓN; 04C; Lunes 10:00-11:59 BLQ-AULARIO 302
-PISA29 ELECTIVA CIENCIAS ADMINISTRATIVAS, ECONÓMICAS Y CONTABLES; 04A; Miércoles 16:00-17:59 AULA 106
-PISA29 ELECTIVA CIENCIAS ADMINISTRATIVAS, ECONÓMICAS Y CONTABLES; 04B; Martes 08:00-09:59 AULA 105
-PISA29 ELECTIVA CIENCIAS ADMINISTRATIVAS, ECONÓMICAS Y CONTABLES; 04C; Viernes 08:00-09:59 AULA 106
-PISA29 ELECTIVA CIENCIAS ADMINISTRATIVAS, ECONÓMICAS Y CONTABLES; 04D; Viernes 06:00-07:59 AULA 305
-PISA30 CÁTEDRA AMBIENTAL Y DESARROLLO SOSTENIBLE; 04A; Jueves 08:00-09:59 AULA 113
-PISA30 CÁTEDRA AMBIENTAL Y DESARROLLO SOSTENIBLE; 04B; Jueves 14:00-15:59 AULA 118
-PISA30 CÁTEDRA AMBIENTAL Y DESARROLLO SOSTENIBLE; 04C; Viernes 06:00-07:59 AULA 119
-PISA30 CÁTEDRA AMBIENTAL Y DESARROLLO SOSTENIBLE; 04D; Viernes 10:00-11:59 AULA 106
-PISA33 BASE DE DATOS; 05A; Lunes 16:00-17:59 LAB FACE, Sábado 16:00-17:59 AULA 112
-PISA33 BASE DE DATOS; 05B; Martes 16:00-17:59 LAB FACE, Jueves 16:00-17:59 LAB INF 2
-PISA33 BASE DE DATOS; 05C; Miércoles 14:00-15:59 LAB FACE, Sábado 16:00-17:59 LAB FACE
-PISA33 BASE DE DATOS; 05D; Lunes 14:00-15:59 LAB FACE, Sábado 14:00-15:59 LAB FACE
-PISA37 TECH ENGLISH I; 05A; Miércoles 16:00-17:59 AULA 114
-PISA37 TECH ENGLISH I; 05B; Viernes 06:00-07:59 AULA 102`;
 
-let texto=localStorage.getItem("horario-texto");if(texto==null)texto=EJEMPLO;
+let texto=localStorage.getItem("horario-texto")||"";
 let est=leer("horario-estado",{sel:{},hab:{}});est.sel=est.sel||{};est.hab=est.hab||{};
 let mats=[];const abiertas=new Set();
 
@@ -553,7 +524,6 @@ $("hzBorrar").onclick=()=>{
  b.dataset.s=1;s.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(b.dataset.s){delete b.dataset.s;s.textContent="Borrar horario"}},4000);
 };
 $("hzAplicar").onclick=()=>aplicarTexto($("hzTx").value,"Lista actualizada.");
-$("hzEjemplo").onclick=()=>aplicarTexto(EJEMPLO,"Se cargó la lista de ejemplo.");
 $("hzVaciar").onclick=()=>{est.sel={};guardarEst();aplicarTexto("","Lista vacía. Sube el PDF o escribe las materias.")};
 document.addEventListener("malla-cambio",()=>{if(mats.length)pintar()});
 
